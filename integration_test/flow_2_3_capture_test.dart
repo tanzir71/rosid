@@ -304,6 +304,16 @@ void main() {
 
       // Tap Check them -> fix "বিরুলযা" -> "বিরুলিয়া" -> Looks right.
       await tester.tap(find.byKey(const ValueKey('paper-check-banner')));
+      // The router and SQLite can be waiting for I/O with no scheduled frame.
+      for (var i = 0; i < 80; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+        if (find
+            .byKey(const ValueKey('check-word-field'))
+            .evaluate()
+            .isNotEmpty) {
+          break;
+        }
+      }
       await tester.pumpAndSettle();
       expect(find.text('Check words'), findsOneWidget);
 

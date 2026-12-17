@@ -206,10 +206,14 @@ void main() {
   );
 
   group('Checklists asset & BundlePdfBuilder', () {
-    test('assets/data/checklists.json contains 5 templates each with official-list disclaimer', () {
+    test('assets/data/checklists.json contains 6 templates each with official-list disclaimer', () {
       final raw = File('assets/data/checklists.json').readAsStringSync();
       final list = jsonDecode(raw) as List<dynamic>;
-      expect(list.length, 5);
+      expect(list.length, 6);
+      expect(
+        list.map((dynamic e) => (e as Map)['id']),
+        containsAll(['bank_loan', 'bank_loan_sme']),
+      );
       for (final item in list) {
         final m = item as Map<String, dynamic>;
         expect(

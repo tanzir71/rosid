@@ -98,6 +98,24 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @shareLoanPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Export intake pack'**
+  String get shareLoanPack;
+
+  /// No description provided for @addNidOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another owner’s NID'**
+  String get addNidOwner;
+
+  /// No description provided for @loanPackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes the PDF, page images and extracted details. Share only with the intended recipient. Original images keep their full size and have no watermark.'**
+  String get loanPackNote;
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:

@@ -111,6 +111,7 @@ class MainActivity : FlutterFragmentActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.rosid.rosid/security")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
+                    "model" -> result.success(android.os.Build.MODEL)
                     "setSecure" -> {
                         val enabled = call.argument<Boolean>("enabled") ?: false
                         runOnUiThread {

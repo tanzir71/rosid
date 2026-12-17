@@ -10,6 +10,16 @@ class AppLocalizationsBn extends AppLocalizations {
   AppLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
+  String get shareLoanPack => 'ইনটেক প্যাক এক্সপোর্ট করুন';
+
+  @override
+  String get addNidOwner => 'আরেকজন মালিকের জাতীয় পরিচয়পত্র যোগ করুন';
+
+  @override
+  String get loanPackNote =>
+      'এতে পিডিএফ, পাতার ছবি ও পড়া তথ্য থাকবে। শুধু নির্দিষ্ট প্রাপকের সঙ্গে শেয়ার করুন। মূল ছবির আকার অপরিবর্তিত থাকবে এবং তাতে জলছাপ থাকবে না।';
+
+  @override
   String get appName => 'রসিদ';
 
   @override

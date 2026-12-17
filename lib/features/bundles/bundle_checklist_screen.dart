@@ -323,6 +323,31 @@ class BundleChecklistScreen extends ConsumerWidget {
                   ],
                   Divider(color: c.lineSubtle, height: 1),
                   const SizedBox(height: 14),
+                  if (detail.bundle.purpose == 'bank_loan_sme')
+                    RosidButton(
+                      label: l10n.addNidOwner,
+                      kind: RosidButtonKind.outline,
+                      icon: RosidIcons.plus,
+                      onPressed: () async {
+                        final templates = await ref
+                            .read(bundleRepositoryProvider)
+                            .loadTemplates();
+                        final owner = templates
+                            .firstWhere((t) => t.id == 'bank_loan_sme')
+                            .items
+                            .firstWhere((item) => item.expectedKind == 'id');
+                        await ref
+                            .read(bundleRepositoryProvider)
+                            .addItem(
+                              bundleId: detail.bundle.id,
+                              title: owner.titleFor(locale.languageCode),
+                              expectedKind: 'id',
+                            );
+                        ref
+                          ..invalidate(bundleDetailProvider(bundleId))
+                          ..invalidate(allBundlesProvider);
+                      },
+                    ),
                   Text(
                     l10n.checklistDisclaimer,
                     style: RosidTextTokens.uiCaption.copyWith(

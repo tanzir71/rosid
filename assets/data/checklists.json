@@ -77,6 +77,24 @@
     ]
   },
   {
+    "id": "bank_loan_sme",
+    "icon": "wallet",
+    "titleEn": "SME bank loan",
+    "titleBn": "এসএমই ব্যাংক ঋণ",
+    "subtitleEn": "Business, owner and financial papers",
+    "subtitleBn": "ব্যবসা, মালিক ও আর্থিক কাগজপত্র",
+    "disclaimerEn": "Check the official list for your application.",
+    "disclaimerBn": "আপনার আবেদনের জন্য অফিসিয়াল তালিকাটি মিলিয়ে নিন।",
+    "items": [
+      {"titleEn": "Trade licence", "titleBn": "ট্রেড লাইসেন্স", "expectedKind": "licence"},
+      {"titleEn": "Owner NID", "titleBn": "মালিকের জাতীয় পরিচয়পত্র", "expectedKind": "id"},
+      {"titleEn": "TIN certificate", "titleBn": "টিআইএন সনদ", "expectedKind": "certificate"},
+      {"titleEn": "Bank statement (12 months)", "titleBn": "ব্যাংক স্টেটমেন্ট (১২ মাস)", "expectedKind": "document"},
+      {"titleEn": "Rental deed or property papers", "titleBn": "ভাড়া চুক্তি বা সম্পত্তির কাগজপত্র", "expectedKind": "document"},
+      {"titleEn": "Audited accounts", "titleBn": "নিরীক্ষিত হিসাব", "expectedKind": "document"}
+    ]
+  },
+  {
     "id": "empty",
     "icon": "plus",
     "titleEn": "Empty bundle",

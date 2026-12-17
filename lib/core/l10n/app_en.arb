@@ -1,5 +1,8 @@
 {
   "@@locale": "en",
+  "shareLoanPack": "Export intake pack",
+  "addNidOwner": "Add another owner’s NID",
+  "loanPackNote": "Includes the PDF, page images and extracted details. Share only with the intended recipient. Original images keep their full size and have no watermark.",
   "appName": "Rosid",
   "appWordmarkBn": "রসিদ",
   "offlineTagline": "Private scanning, entirely on your device",

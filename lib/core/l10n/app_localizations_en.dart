@@ -10,6 +10,16 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get shareLoanPack => 'Export intake pack';
+
+  @override
+  String get addNidOwner => 'Add another owner’s NID';
+
+  @override
+  String get loanPackNote =>
+      'Includes the PDF, page images and extracted details. Share only with the intended recipient. Original images keep their full size and have no watermark.';
+
+  @override
   String get appName => 'Rosid';
 
   @override

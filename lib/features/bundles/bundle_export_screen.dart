@@ -1,3 +1,6 @@
+import 'package:rosid/export/intake_pack.dart';
+import 'package:rosid/features/paper/paper_repository.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rosid/core/extensions/l10n_extension.dart';
@@ -83,6 +86,42 @@ class _BundleExportScreenState extends ConsumerState<BundleExportScreen> {
     setState(() {
       _maxSizeBytes = chosen == -1 ? null : chosen;
     });
+  }
+
+  Future<void> _sharePack(BundleDetailView detail) async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      final mark = _watermark ? context.l10n.watermarkDefaultPurpose : '';
+      final repo = ref.read(paperRepositoryProvider);
+      final templates = await ref
+          .read(bundleRepositoryProvider)
+          .loadTemplates();
+      final bytes = await buildIntakePack(
+        detail,
+        repo,
+        templates,
+        watermark: mark,
+      );
+      final filename = BundleExportService.fileNameForBundle(
+        detail.bundle.title,
+        BundlePackMode.onePdf,
+      ).replaceFirst('.pdf', '-intake-pack.zip');
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile.fromData(bytes, mimeType: 'application/zip')],
+          fileNameOverrides: [filename],
+          subject: filename,
+        ),
+      );
+    } on Object {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.exportFailed)));
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   Future<void> _saveBundle(BundleDetailView detail) async {
@@ -463,6 +502,28 @@ class _BundleExportScreenState extends ConsumerState<BundleExportScreen> {
                           ? null
                           : () => _saveBundle(detail),
                     ),
+                    if (const {
+                      'bank_loan',
+                      'bank_loan_sme',
+                    }.contains(detail.bundle.purpose)) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.loanPackNote,
+                        style: RosidTextTokens.uiCaption.copyWith(
+                          color: c.inkSecondary,
+                        ),
+                      ),
+                      RosidButton(
+                        key: const ValueKey('bundle-intake-pack'),
+                        label: l10n.shareLoanPack,
+                        icon: RosidIcons.share,
+                        kind: RosidButtonKind.outline,
+                        expand: true,
+                        onPressed: attached.isEmpty || _saving
+                            ? null
+                            : () => _sharePack(detail),
+                      ),
+                    ],
                   ],
                 ),
               ),

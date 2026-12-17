@@ -2,7 +2,13 @@
 
 The implementing agent keeps this file true. Update it in the same push as the work.
 
-Last updated: 2026-11-27 (Rosid 2.0.0 complete — M0 through M9 done, verified to Release level, published on GitHub Releases and live on GitHub Pages)
+Last updated 17 December 2026
+
+## M7 follow-up for LoanAssay v4.1
+
+The source now supports offline intake pack export from both bank loan checklists, including a new Bangla and English SME checklist with optional extra owner IDs. The published Rosid 2.0.0 APKs remain unchanged.
+
+The Level B command completed, including 282 tests and all six emulator integration files. A ZIP generated in Dart passed LoanAssay's import checks. The initial debug launch timed out, and repeat cold launches took 11.124, 9.787 and 8.709 seconds on the emulator. The three-second startup target remains unmet for this debug build. Physical-device sharing and a new signed release remain untested. [Verification details](../evidence/M7/intake-pack.md)
 
 ## Summary
 
